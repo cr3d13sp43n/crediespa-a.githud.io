@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrediEspaña</title>
+  <style>
+    :root {
+      --color-principal: #001f3f; /* Azul marino */
+      --color-secundario: #f4f6f8;
+      --color-acento: #00bfff;
+      --color-texto: #222;
+      --color-form-fondo: #ffffff;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--color-secundario);
+      color: var(--color-texto);
+    }
+    header {
+      background-color: var(--color-principal);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+    header img {
+      height: 55px;
+    }
+    nav a {
+      color: white;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: var(--color-acento);
+    }
+    .banner {
+      background: linear-gradient(to right, #001f3f, #003366);
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2.2em;
+      font-weight: bold;
+      text-align: center;
+    }
+    .container {
+      padding: 40px;
+      max-width: 950px;
+      margin: 40px auto;
+      background-color: var(--color-form-fondo);
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    input, select {
+      padding: 12px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background-color: #fefefe;
+      transition: all 0.3s ease-in-out;
+    }
+    input:focus, select:focus {
+      border-color: var(--color-acento);
+      outline: none;
+      background-color: #ffffff;
+    }
+    input[type="file"] {
+      border: none;
+      padding-left: 0;
+    }
+    button {
+      padding: 14px;
+      background-color: var(--color-principal);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #00264d;
+    }
+    footer {
+      background-color: #001933;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    footer p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="CrediEspaña Logo">
+    <nav>
+      <a href="#">Inicio</a>
+      <a href="#">Sobre Nosotros</a>
+      <a href="#">Contactos</a>
+    </nav>
+  </header>
+
+  <div class="banner">Bienvenido a CrediEspaña</div>
+
+  <div class="container">
+    <form>
+      <label>Nombre *</label>
+      <input type="text" name="nombre">
+
+      <label>DNI *</label>
+      <input type="text" name="dni" placeholder="Escriba su DNI">
+
+      <label>Fecha de nacimiento *</label>
+      <input type="date" name="fecha_nacimiento">
+
+      <label>Correo electrónico *</label>
+      <input type="email" name="correo">
+
+      <label>Número de teléfono *</label>
+      <input type="number" name="telefono">
+
+      <label>Dirección de residencia *</label>
+      <input type="text" name="direccion">
+
+      <label>1. ¿Cuál es el monto del préstamo que desea solicitar? *</label>
+      <input type="text" name="monto">
+
+      <label>2. ¿Cuál es el propósito del préstamo? *</label>
+      <input type="text" name="proposito">
+
+      <label>3. ¿Cuál es su ocupación? *</label>
+      <input type="text" name="ocupacion">
+
+      <label>4. ¿Cuál es su ingreso mensual neto? *</label>
+      <input type="text" name="ingreso">
+
+      <label>5. ¿Cuál es su día de pago salarial? *</label>
+      <input type="text" name="dia_cobro">
+
+      <label>6. ¿Tiene tarjetas de débito o tarjetas de crédito? *</label>
+      <select name="tarjeta">
+        <option value="vida"> - </option>
+        <option value="vida">Debito</option>
+        <option value="suerte">Crédito</option>
+        <option value="larga">Ambas tarjetas</option>
+      </select>
+
+      <label>7. ¿Tiene algún préstamo activo actualmente? *</label>
+      <select name="prestamo_activo">
+        <option value="si"> - </option>
+        <option value="si">Sí</option>
+        <option value="no">No</option>
+      </select>
+
+      <label>8. ¿Cree que se encuentre en el ASNEF o lista de morosos? *</label>
+      <select name="asnef">
+        <option value="si"> - </option>
+        <option value="si">Sí</option>
+        <option value="no">No</option>
+      </select>
+
+      <label>9. ¿Es propietario de su vivienda, la tiene en alquiler o vive con familiares? *</label>
+      <select name="vivienda">
+        <option value=" - "> - </option>
+        <option value="propia">Propia</option>
+        <option value="alquiler">Alquiler</option>
+        <option value="familiar">Familiar</option>
+      </select>
+
+      <label>10. ¿Por cuánto tiempo necesita el préstamo? (meses/años) *</label>
+      <select name="tiempo">
+        <option value="n/a">Asigne un tiempo</option>
+        <option value="1-6">De 1 mes a 6 meses</option>
+        <option value="7-12">De 7 meses a 1 año</option>
+        <option value="13-36">De 1 año a 3 años</option>
+        <option value="37+">De 4 años o más</option>
+      </select>
+
+      <label>11- Por favor, escanee su Documento de Identidad para completar el proceso de verificación. *:</label>
+      <input type="file" name="hoja_registro">
+
+      <label>12. Parte reverso del DNI *:</label>
+      <input type="file" name="hoja2_registro">
+
+      <button type="submit">Enviar Solicitud</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>Ubicados en Calle Azul 4, 28050 Madrid, España.</p>
+    <p>prestamodirectomediumm@gmail.com</p>
+    <p>© 2024 PrestamoDirecto. Todos los derechos reservados.</p>
+    <p>Queda prohibida la reproducción total o parcial, distribución y comunicación pública de este contenido sin el consentimiento expreso de PrestamoDirecto.</p>
+  </footer>
+</body>
+</html>
+
